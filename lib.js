@@ -25,7 +25,7 @@
   function num(value, name) {
     var n = typeof value === 'string' ? Number(value) : value;
     if (typeof n !== 'number' || !isFinite(n)) {
-      throw new TypeError(name + ' must be a number');
+      throw new TypeError(name + ' لازم يكون رقم');
     }
     return n;
   }
@@ -33,7 +33,7 @@
   function positive(value, name) {
     var n = num(value, name);
     if (n <= 0) {
-      throw new Error(name.charAt(0).toUpperCase() + name.slice(1) + ' must be above zero');
+      throw new Error(name + ' لازم يكون أكبر من صفر');
     }
     return n;
   }
@@ -41,29 +41,29 @@
   function particle(key) {
     var found = PARTICLES.filter(function (p) { return p.key === key; })[0];
     if (!found) {
-      throw new Error('Unknown particle "' + key + '"');
+      throw new Error('جسيم غير معروف "' + key + '"');
     }
     return found;
   }
 
   function ratio(massKg, chargeC) {
-    var m = positive(massKg, 'the mass');
-    var q = positive(chargeC, 'the charge');
+    var m = positive(massKg, 'الكتلة');
+    var q = positive(chargeC, 'الشحنة');
     return q / m;
   }
 
   function speed(voltageV, massKg, chargeC) {
-    var v = positive(voltageV, 'the accelerating voltage');
-    var m = positive(massKg, 'the mass');
-    var q = positive(chargeC, 'the charge');
+    var v = positive(voltageV, 'فولت التعجيل');
+    var m = positive(massKg, 'الكتلة');
+    var q = positive(chargeC, 'الشحنة');
     return Math.sqrt(2 * q * v / m);
   }
 
   function radius(voltageV, fluxT, massKg, chargeC) {
-    var b = positive(fluxT, 'the flux density');
+    var b = positive(fluxT, 'كثافة الفيض');
     var v = speed(voltageV, massKg, chargeC);
-    var m = positive(massKg, 'the mass');
-    var q = positive(chargeC, 'the charge');
+    var m = positive(massKg, 'الكتلة');
+    var q = positive(chargeC, 'الشحنة');
     return {
       speed: v,
       radiusM: m * v / (q * b),
@@ -72,9 +72,9 @@
   }
 
   function fromCrossedFields(electricField, fluxT, radiusM) {
-    var e = positive(electricField, 'the electric field');
-    var b = positive(fluxT, 'the flux density');
-    var r = positive(radiusM, 'the radius');
+    var e = positive(electricField, 'المجال الكهربي');
+    var b = positive(fluxT, 'كثافة الفيض');
+    var r = positive(radiusM, 'نصف القطر');
     var v = e / b;
     return {
       speed: v,
