@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-specific-charge",
+  "version": "1.0.0",
+  "description": "The charge to mass ratio of the electron and other particles, the radius they curve at in a magnetic field, and the ratio read back from crossed fields - an Arabic physics study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "specific charge", "electron", "magnetic field", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
