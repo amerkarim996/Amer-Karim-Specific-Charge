@@ -37,6 +37,7 @@
   }
   input[type=number]:focus, select:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
   .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .field { display:flex; align-items:center; gap:8px; }
   .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
   .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
   @media (min-width:640px) { .out { grid-template-columns:1fr 1fr; } }
@@ -66,12 +67,9 @@
     <h2>١. من فولت التعجيل إلى المسار</h2>
     <p class="hint">السرعة من فولت التعجيل <span class="ltr">v = √(2eV/m)</span>، ونصف القطر في مجال مغناطيسي <span class="ltr">r = mv / (eB)</span>، والشحنة النوعية <span class="ltr">e/m</span>.</p>
     <div class="row">
-      <label for="part">الجسيم</label>
-      <select id="part"></select>
-      <label for="volt">فولت التعجيل (V)</label>
-      <input type="number" id="volt" value="1000" min="1" step="100">
-      <label for="flux">كثافة الفيض (T)</label>
-      <input type="number" id="flux" value="0.001" min="0.000001" step="0.001">
+      <span class="field"><label for="part">الجسيم</label><select id="part"></select></span>
+      <span class="field"><label for="volt">فولت التعجيل (V)</label><input type="number" id="volt" value="1000" min="1" step="100"></span>
+      <span class="field"><label for="flux">كثافة الفيض (T)</label><input type="number" id="flux" value="0.001" min="0.000001" step="0.001"></span>
     </div>
     <div class="out">
       <div class="cell"><div class="k">الشحنة النوعية</div><div class="v" id="ratioOut">-</div></div>
@@ -86,12 +84,9 @@
     <h2>٢. من المجالات المتقاطعة</h2>
     <p class="hint">في تجربة المجالات المتقاطعة السرعة <span class="ltr">v = E / B</span>، وبعدها الشحنة النوعية <span class="ltr">e/m = v / (rB)</span>.</p>
     <div class="row">
-      <label for="efield">المجال الكهربي (V/m)</label>
-      <input type="number" id="efield" value="200000" min="1" step="1000">
-      <label for="flux2">كثافة الفيض (T)</label>
-      <input type="number" id="flux2" value="0.01" min="0.000001" step="0.001">
-      <label for="rad">نصف القطر (m)</label>
-      <input type="number" id="rad" value="0.01139" min="0.000001" step="0.0001">
+      <span class="field"><label for="efield">المجال الكهربي (V/m)</label><input type="number" id="efield" value="200000" min="1" step="1000"></span>
+      <span class="field"><label for="flux2">كثافة الفيض (T)</label><input type="number" id="flux2" value="0.01" min="0.000001" step="0.001"></span>
+      <span class="field"><label for="rad">نصف القطر (m)</label><input type="number" id="rad" value="0.01139" min="0.000001" step="0.0001"></span>
     </div>
     <div class="out">
       <div class="cell"><div class="k">السرعة</div><div class="v" id="speed2Out">-</div></div>
