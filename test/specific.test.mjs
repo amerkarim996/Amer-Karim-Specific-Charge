@@ -47,13 +47,13 @@ test('crossed fields read the specific charge back out of the radius', () => {
 });
 
 test('nonsense is refused rather than turned into a number', () => {
-  assert.throws(() => s.ratio(0, 1e-19), /mass must be above zero/);
-  assert.throws(() => s.ratio(1e-30, 0), /charge must be above zero/);
-  assert.throws(() => s.speed(0, electron.mass, electron.charge), /voltage must be above zero/);
-  assert.throws(() => s.radius(1000, 0, electron.mass, electron.charge), /flux density must be above zero/);
-  assert.throws(() => s.fromCrossedFields(1, 1, 0), /radius must be above zero/);
-  assert.throws(() => s.particle('muon'), /Unknown particle/);
-  assert.throws(() => s.ratio('abc', 1e-19), /must be a number/);
+  assert.throws(() => s.ratio(0, 1e-19), /الكتلة لازم يكون أكبر من صفر/);
+  assert.throws(() => s.ratio(1e-30, 0), /الشحنة لازم يكون أكبر من صفر/);
+  assert.throws(() => s.speed(0, electron.mass, electron.charge), /فولت التعجيل لازم يكون أكبر من صفر/);
+  assert.throws(() => s.radius(1000, 0, electron.mass, electron.charge), /كثافة الفيض لازم يكون أكبر من صفر/);
+  assert.throws(() => s.fromCrossedFields(1, 1, 0), /نصف القطر لازم يكون أكبر من صفر/);
+  assert.throws(() => s.particle('muon'), /جسيم غير معروف/);
+  assert.throws(() => s.ratio('abc', 1e-19), /لازم يكون رقم/);
 });
 
 test('the comparison lists the three particles from the lightest', () => {
